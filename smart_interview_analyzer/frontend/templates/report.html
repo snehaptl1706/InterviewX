@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="report-shell">
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <h1>Interview report</h1>
+        <p>Review your analysis and download it as a PDF to keep improving.</p>
+      </div>
+      <div class="report-actions">
+        <button id="downloadPdfBtn" class="button primary" title="Download as PDF">
+          <span>📥</span> Download Client PDF
+        </button>
+        <a href="{{ url_for('download_report_pdf', interview_id=interview.id) }}" class="button primary" title="Download Server PDF">
+          <span>💾</span> Download Server PDF
+        </a>
+        <a href="{{ url_for('chatbot_page', interview_id=interview.id) }}" class="button primary" style="background: linear-gradient(135deg, #a855f7, #ec4899);" title="Get AI coaching for this interview">
+          <span>🤖</span> Chat with AI Coach
+        </a>
+      </div>
+    </div>
+
+    <div class="report-summary">
+      <div><strong>Question:</strong> {{ interview.question }}</div>
+      <div><strong>Role:</strong> {{ interview.job_role.replace('_', ' ').title() }}</div>
+      <div><strong>Date:</strong> {{ interview.created_at[:10] }}</div>
+      <div><strong>Score:</strong> {{ interview.score }}/100</div>
+      <div><strong>Confidence:</strong> {{ interview.confidence_score or 0 }}%</div>
+      <div><strong>Emotion:</strong> {{ interview.emotion or 'Unknown' }}{% if interview.emotion_confidence %} ({{ interview.emotion_confidence }}%){% endif %}</div>
+      <div><strong>Sentiment:</strong> {{ interview.sentiment }}</div>
+      <div><strong>Duration:</strong> {{ interview.duration }} sec</div>
+      <div><strong>Pauses:</strong> {{ interview.pauses }}</div>
+    </div>
+
+    <div class="report-section">
+      <h2>Transcript</h2>
+      <p class="transcript-block">{{ interview.transcript }}</p>
+    </div>
+
+    <div class="report-section two-column">
+      <div>
+        <h2>Strengths</h2>
+        <ul>
+          {% for item in interview.strengths | from_json %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Weaknesses</h2>
+        <ul>
+          {% for item in interview.weaknesses | from_json %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h2>Improvement Suggestions</h2>
+      <ul>
+        {% for item in interview.suggestions | from_json %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const downloadBtn = document.getElementById('downloadPdfBtn');
+  downloadBtn?.addEventListener('click', () => {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    const pageTitle = 'Interview Report';
+    doc.setFontSize(18);
+    doc.text(pageTitle, 20, 20);
+    doc.setFontSize(12);
+    const content = [];
+    document.querySelectorAll('.report-summary div, .transcript-block, .report-section h2, .report-section ul').forEach((item) => {
+      content.push(item.innerText);
+    });
+    let line = 30;
+    content.forEach((text) => {
+      const lines = doc.splitTextToSize(text, 170);
+      doc.text(lines, 20, line);
+      line += lines.length * 8;
+      if (line > 250) {
+        doc.addPage();
+        line = 20;
+      }
+    });
+    doc.save('interview-report.pdf');
+  });
+});
+</script>
+{% endblock %}

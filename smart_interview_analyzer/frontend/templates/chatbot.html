@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="chatbot-shell">
+  <div class="chatbot-container">
+    <!-- Header -->
+    <div class="chatbot-header">
+      <div class="chatbot-header-content">
+        <div class="chatbot-icon-wrapper">
+          <div class="chatbot-icon">🤖</div>
+          <h1>Interview Coach AI</h1>
+        </div>
+        <p>Ask me anything about your interview performance</p>
+      </div>
+      <a href="{{ url_for('dashboard') }}" class="button secondary">← Back to Dashboard</a>
+    </div>
+
+    <!-- Interview Summary Card -->
+    <div class="interview-summary-card">
+      <div class="summary-item">
+        <span class="summary-icon">📊</span>
+        <span class="summary-label">Score</span>
+        <span class="summary-value">{{ interview.score }}/100</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">💪</span>
+        <span class="summary-label">Confidence</span>
+        <span class="summary-value">{{ interview.confidence_score or 0 }}%</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">😊</span>
+        <span class="summary-label">Emotion</span>
+        <span class="summary-value">{{ interview.emotion or 'Unknown' }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-icon">💼</span>
+        <span class="summary-label">Role</span>
+        <span class="summary-value">{{ interview.job_role.replace('_', ' ').title() }}</span>
+      </div>
+    </div>
+
+    <!-- Main Chat Area -->
+    <div class="chat-wrapper">
+      <!-- Messages Container -->
+      <div class="chat-messages" id="chatMessages">
+        <div class="message-group welcome">
+          <div class="message bot">
+            <div class="message-content">
+              <p>👋 Hi! I'm your interview coach. I've reviewed your interview performance and I'm ready to help you improve.</p>
+              <p>Feel free to ask me anything about:</p>
+              <ul>
+                <li>📉 Why your score is what it is</li>
+                <li>⬆️ How to improve specific areas</li>
+                <li>💡 Your strengths and weaknesses</li>
+                <li>🎯 Tips for better performance next time</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Questions -->
+      <div class="suggested-questions" id="suggestedQuestions">
+        <p class="suggestions-title">💬 Suggested questions:</p>
+        <div class="suggestions-grid">
+          <button class="suggestion-btn" onclick="sendMessage('Why is my score ' + document.getElementById('interviewData').dataset.score + '?')">
+            <span class="suggestion-icon">📉</span>
+            Why is my score low?
+          </button>
+          <button class="suggestion-btn" onclick="sendMessage('What are my main weaknesses based on this interview?')">
+            <span class="suggestion-icon">⚠️</span>
+            What are my weaknesses?
+          </button>
+          <button class="suggestion-btn" onclick="sendMessage('How can I improve my communication skills?')">
+            <span class="suggestion-icon">🗣️</span>
+            How to improve communication?
+          </button>
+          <button class="suggestion-btn" onclick="sendMessage('What mistakes did I make in this interview?')">
+            <span class="suggestion-icon">❌</span>
+            What mistakes did I make?
+          </button>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <form id="chatForm" onsubmit="handleSendMessage(event)">
+          <div class="input-wrapper">
+            <textarea 
+              id="messageInput" 
+              class="chat-input" 
+              placeholder="💭 Ask me about your interview performance..."
+              rows="3"
+              onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleSendMessage(event); }"
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn" title="Send message (Enter)">
+              <span class="send-icon">✈️</span>
+            </button>
+          </div>
+          <div class="input-hint">Press Shift + Enter for new line, Enter to send</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Hidden data for JavaScript -->
+<div id="interviewData" data-interview="{{ interview_data }}" data-interview-id="{{ interview.id }}" data-score="{{ interview.score }}" style="display: none;"></div>
+
+<script>
+let messageCount = 0;
+const interviewDataElement = document.getElementById('interviewData');
+const interviewData = JSON.parse(interviewDataElement.dataset.interview);
+
+async function handleSendMessage(event) {
+  event.preventDefault();
+  const messageInput = document.getElementById('messageInput');
+  const message = messageInput.value.trim();
+  
+  if (!message) return;
+  
+  // Add user message to chat
+  addMessage(message, 'user');
+  messageInput.value = '';
+  messageInput.focus();
+  
+  // Show loading indicator
+  const loadingId = showLoading();
+  
+  try {
+    const response = await fetch('/api/chatbot', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        userQuestion: message,
+        interviewData: interviewData
+      })
+    });
+    
+    const data = await response.json();
+    removeLoading(loadingId);
+    
+    if (data.success) {
+      addMessage(data.response, 'bot');
+    } else {
+      const errorMsg = data.response || data.error || 'An error occurred';
+      addMessage(errorMsg, 'bot');
+    }
+    
+    // Hide suggestions after first message
+    const suggestionsDiv = document.getElementById('suggestedQuestions');
+    if (suggestionsDiv && messageCount > 1) {
+      suggestionsDiv.style.display = 'none';
+    }
+    
+  } catch (error) {
+    removeLoading(loadingId);
+    addMessage('❌ Failed to connect to the AI service. Please try again.', 'bot');
+    console.error('Error:', error);
+  }
+}
+
+function addMessage(text, sender) {
+  const messagesContainer = document.getElementById('chatMessages');
+  const messageGroup = document.createElement('div');
+  messageGroup.className = `message-group ${sender}`;
+  
+  const message = document.createElement('div');
+  message.className = `message ${sender}`;
+  
+  const messageContent = document.createElement('div');
+  messageContent.className = 'message-content';
+  
+  // Parse markdown-like formatting (basic)
+  const formattedText = formatMessageText(text);
+  messageContent.innerHTML = formattedText;
+  
+  message.appendChild(messageContent);
+  messageGroup.appendChild(message);
+  messagesContainer.appendChild(messageGroup);
+  
+  // Scroll to bottom
+  setTimeout(() => {
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  }, 0);
+  
+  messageCount++;
+}
+
+function formatMessageText(text) {
+  // Convert URLs to links
+  text = text.replace(/https?:\/\/[^\s]+/g, url => `<a href="${url}" target="_blank">${url}</a>`);
+  
+  // Convert line breaks to paragraphs
+  const lines = text.split('\n\n');
+  return lines.map(line => {
+    // Handle bullet points
+    if (line.trim().startsWith('-')) {
+      const items = line.split('\n').filter(l => l.trim().startsWith('-'));
+      return '<ul>' + items.map(item => `<li>${item.substring(1).trim()}</li>`).join('') + '</ul>';
+    }
+    // Handle numbered lists
+    if (line.trim().match(/^\d+\./)) {
+      const items = line.split('\n').filter(l => l.trim().match(/^\d+\./));
+      return '<ol>' + items.map(item => `<li>${item.replace(/^\d+\.\s*/, '')}</li>`).join('') + '</ol>';
+    }
+    return `<p>${line.trim()}</p>`;
+  }).join('');
+}
+
+function showLoading() {
+  const messagesContainer = document.getElementById('chatMessages');
+  const loadingId = 'loading-' + Date.now();
+  const messageGroup = document.createElement('div');
+  messageGroup.className = 'message-group bot';
+  messageGroup.id = loadingId;
+  
+  const message = document.createElement('div');
+  message.className = 'message bot';
+  
+  const loader = document.createElement('div');
+  loader.className = 'typing-indicator';
+  loader.innerHTML = '<span></span><span></span><span></span>';
+  
+  message.appendChild(loader);
+  messageGroup.appendChild(message);
+  messagesContainer.appendChild(messageGroup);
+  
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+  return loadingId;
+}
+
+function removeLoading(loadingId) {
+  const element = document.getElementById(loadingId);
+  if (element) {
+    element.remove();
+  }
+}
+
+function sendMessage(message) {
+  document.getElementById('messageInput').value = message;
+  document.getElementById('messageInput').focus();
+  handleSendMessage({ preventDefault: () => {} });
+}
+
+// Focus on input when page loads
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('messageInput').focus();
+});
+</script>
+{% endblock %}

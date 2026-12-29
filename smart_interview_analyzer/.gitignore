@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment variables
+.env
+backend/.env
+
+# Temporary audio uploads
+backend/database/temp_*.wav
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+__MACOSX/
+.vscode/

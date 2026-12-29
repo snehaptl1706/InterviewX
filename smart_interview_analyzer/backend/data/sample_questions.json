@@ -1,0 +1,22 @@
+[
+  {
+    "question": "Tell me about yourself.",
+    "role": "software_engineer"
+  },
+  {
+    "question": "Describe a time when you solved a difficult technical problem.",
+    "role": "software_engineer"
+  },
+  {
+    "question": "How do you approach data analysis for a business problem?",
+    "role": "data_analyst"
+  },
+  {
+    "question": "Explain a product launch you helped manage.",
+    "role": "product_manager"
+  },
+  {
+    "question": "What are your strengths and weaknesses?",
+    "role": "software_engineer"
+  }
+]

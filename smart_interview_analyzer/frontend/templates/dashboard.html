@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="dashboard-shell">
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome back, {{ user.name }}.</h1>
+      <p>Review your latest interview results and keep improving with AI feedback.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('interview') }}">New interview</a>
+  </div>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span>Total interviews</span>
+      <strong>{{ interviews|length }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Latest score</span>
+      <strong>{{ interviews[0].score if interviews else 0 }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Best score</span>
+      <strong>{{ interviews|map(attribute='score')|max if interviews else 0 }}</strong>
+    </article>
+  </div>
+
+  <div class="chart-card">
+    <h2>Performance over time</h2>
+    <canvas id="performanceChart"></canvas>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h2>Score Trend</h2>
+      <canvas id="scoreTrendChart"></canvas>
+    </div>
+    <div class="chart-card">
+      <h2>Confidence Trend</h2>
+      <canvas id="confidenceTrendChart"></canvas>
+    </div>
+  </div>
+
+  <div class="history-card">
+    <h2>Interview history</h2>
+    {% if interviews %}
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Question</th>
+          <th>Role</th>
+          <th>Score</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for interview in interviews %}
+        <tr>
+          <td>{{ interview.created_at[:10] }}</td>
+          <td>{{ interview.question }}</td>
+          <td>{{ interview.job_role.replace('_', ' ').title() }}</td>
+          <td>{{ interview.score }}</td>
+          <td>
+            <div class="action-buttons">
+              <a class="small-button" href="{{ url_for('report', interview_id=interview.id) }}" title="View detailed report">
+                <span>📋</span> Report
+              </a>
+              <a class="small-button primary" href="{{ url_for('chatbot_page', interview_id=interview.id) }}" title="Chat with AI Coach">
+                <span>🤖</span> AI Coach
+              </a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>No interviews yet. Start one now to see instant feedback.</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+const interviewScores = {{ scores|tojson }};
+const confidenceScores = {{ confidence_scores|tojson }};
+const interviewDates = {{ dates|tojson }};
+</script>
+{% endblock %}

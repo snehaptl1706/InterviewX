@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="interview-shell">
+  <div class="interview-panel">
+    <div class="interview-header">
+      <h1>Resume Analyzer</h1>
+      <p>Upload your resume in PDF or TXT format to get keyword, skill, sentiment, and improvement insights.</p>
+    </div>
+
+    <div class="form-card">
+      <form action="{{ url_for('resume') }}" method="post" enctype="multipart/form-data">
+        <label for="resume_file">Upload resume (PDF or TXT)</label>
+        <input type="file" id="resume_file" name="resume_file" accept=".pdf,.txt" required />
+
+        <label for="job_description">Job description text</label>
+        <textarea id="job_description" name="job_description" rows="6" placeholder="Paste the job description here...">{{ job_description_text }}</textarea>
+
+        <label for="job_description_file">Or upload job description file (PDF or TXT)</label>
+        <input type="file" id="job_description_file" name="job_description_file" accept=".pdf,.txt" />
+
+        <button type="submit" class="button primary">Analyze resume</button>
+      </form>
+    </div>
+
+    {% if analysis %}
+    <div class="analysis-card">
+      <h2>Resume analysis</h2>
+      <div class="card-grid">
+        <div class="detail-card"><span>Resume score</span><strong>{{ analysis.resume_score }}</strong></div>
+        <div class="detail-card"><span>Sentiment</span><strong>{{ analysis.sentiment }}</strong></div>
+        <div class="detail-card"><span>Word count</span><strong>{{ analysis.word_count }}</strong></div>
+      </div>
+
+      <div class="feedback-list">
+        <div>
+          <h3>Skills detected</h3>
+          <ul>
+            {% for item in analysis.skills %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>Keywords found</h3>
+          <ul>
+            {% for item in analysis.keywords %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="feedback-list">
+        <div>
+          <h3>Strengths</h3>
+          <ul>
+            {% for item in analysis.strengths %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3>Improvements</h3>
+          <ul>
+            {% for item in analysis.suggestions %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      {% if analysis.matched_skills or analysis.missing_skills %}
+      <div class="feedback-list">
+        <div>
+          <h3>Matched job skills</h3>
+          <ul>
+            {% for item in analysis.matched_skills %}
+            <li>{{ item }}</li>
+            {% endfor %}
+            {% if not analysis.matched_skills %}
+            <li>No job skills matched yet.</li>
+            {% endif %}
+          </ul>
+        </div>
+        <div>
+          <h3>Missing skills</h3>
+          <ul>
+            {% for item in analysis.missing_skills %}
+            <li>{{ item }}</li>
+            {% endfor %}
+            {% if not analysis.missing_skills %}
+            <li>Great! Your resume already includes the requested skills.</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="report-section">
+        <h2>Extracted text preview</h2>
+        <p class="transcript-block">{{ analysis.text[:1500] }}{% if analysis.text|length > 1500 %}...{% endif %}</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

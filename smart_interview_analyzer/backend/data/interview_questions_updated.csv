@@ -1,0 +1,161 @@
+field,question,difficulty
+software,Tell me about yourself.,easy
+software,Explain your final year project.,easy
+software,What is OOP?,easy
+software,What is polymorphism?,medium
+software,Explain inheritance.,medium
+software,What is REST API?,medium
+software,Explain MVC architecture.,hard
+software,What is multithreading?,hard
+software,Explain database normalization.,medium
+software,What is Git?,easy
+software,What is debugging?,easy
+software,Explain microservices.,hard
+software,What is API security?,hard
+software,Difference between SQL and NoSQL?,medium
+software,Explain memory management.,hard
+data_science,What is Machine Learning?,easy
+data_science,Supervised vs Unsupervised learning?,easy
+data_science,What is overfitting?,medium
+data_science,Explain linear regression.,easy
+data_science,What is NLP?,medium
+data_science,What is deep learning?,medium
+data_science,Explain decision trees.,medium
+data_science,What is clustering?,easy
+data_science,What is feature engineering?,hard
+data_science,Explain neural networks.,hard
+data_science,What is a confusion matrix?,medium
+data_science,Explain cross-validation.,hard
+data_science,What is data preprocessing?,easy
+data_science,What is PCA?,hard
+data_science,Explain gradient descent.,hard
+hr,Tell me about yourself.,easy
+hr,Why should we hire you?,easy
+hr,What are your strengths?,easy
+hr,What are your weaknesses?,easy
+hr,Where do you see yourself in 5 years?,medium
+hr,Why do you want this job?,easy
+hr,Describe a challenge you faced.,medium
+hr,How do you handle stress?,medium
+hr,What motivates you?,easy
+hr,Tell me about a failure.,medium
+hr,Are you a team player?,easy
+hr,Describe leadership experience.,medium
+hr,How do you handle conflict?,hard
+hr,Why did you leave your last job?,medium
+hr,What are your career goals?,medium
+business,What is marketing?,easy
+business,Explain SWOT analysis.,easy
+business,What is leadership?,easy
+business,What is digital marketing?,medium
+business,Explain supply chain management.,medium
+business,What is customer satisfaction?,easy
+business,What is branding?,medium
+business,Explain business strategy.,hard
+business,What is market research?,easy
+business,Explain budgeting.,medium
+business,What is ROI?,easy
+business,Explain project management.,medium
+business,What is business analytics?,hard
+business,Explain entrepreneurship.,medium
+business,What is financial planning?,hard
+cyber_security,What is ethical hacking?,easy
+cyber_security,Explain firewall.,easy
+cyber_security,What is encryption?,medium
+cyber_security,What is phishing attack?,easy
+cyber_security,Explain VPN.,medium
+cyber_security,What is malware?,easy
+cyber_security,What is two-factor authentication?,medium
+cyber_security,Explain network security.,medium
+cyber_security,What is penetration testing?,hard
+cyber_security,What is zero-day attack?,hard
+cloud_computing,What is cloud computing?,easy
+cloud_computing,What is AWS?,easy
+cloud_computing,"Explain IaaS, PaaS, SaaS.",medium
+cloud_computing,What is virtualization?,medium
+cloud_computing,What is Docker?,easy
+cloud_computing,What is Kubernetes?,medium
+cloud_computing,Explain cloud security.,medium
+cloud_computing,What is load balancing?,medium
+cloud_computing,What is serverless computing?,hard
+cloud_computing,What is cloud storage?,easy
+devops,What is DevOps?,easy
+devops,Explain CI/CD.,medium
+devops,What is Jenkins?,easy
+devops,What is version control?,easy
+devops,What is containerization?,medium
+devops,Explain automation in DevOps.,medium
+devops,What is monitoring?,easy
+devops,What is infrastructure as code?,hard
+devops,Explain Git workflow.,medium
+devops,What is deployment pipeline?,medium
+mobile_dev,What is Android development?,easy
+mobile_dev,What is Flutter?,easy
+mobile_dev,What is React Native?,medium
+mobile_dev,Explain APK.,medium
+mobile_dev,What is UI/UX?,easy
+mobile_dev,What is mobile app lifecycle?,medium
+mobile_dev,What is REST API in mobile?,medium
+mobile_dev,What is debugging in mobile apps?,easy
+mobile_dev,What is cross-platform development?,medium
+mobile_dev,What is app deployment?,medium
+web_dev,"What is HTML, CSS, JavaScript?",easy
+web_dev,What is responsive design?,easy
+web_dev,What is frontend vs backend?,easy
+web_dev,What is DOM?,medium
+web_dev,What is Bootstrap?,easy
+web_dev,What is AJAX?,medium
+web_dev,What is API integration?,medium
+web_dev,What is SEO?,medium
+web_dev,What is web security?,hard
+web_dev,Explain session and cookies.,medium
+networking,What is TCP/IP?,easy
+networking,What is DNS?,easy
+networking,What is IP address?,easy
+networking,Explain OSI model.,medium
+networking,What is router?,easy
+networking,What is subnetting?,hard
+networking,What is bandwidth?,easy
+networking,What is network topology?,medium
+networking,What is firewall?,easy
+networking,What is latency?,easy
+database,What is DBMS?,easy
+database,What is SQL?,easy
+database,Explain primary key.,easy
+database,What is normalization?,medium
+database,What is indexing?,medium
+database,What is join?,medium
+database,What is transaction?,medium
+database,What is ACID properties?,hard
+database,What is NoSQL?,medium
+database,Explain database security.,hard
+uiux,What is UI design?,easy
+uiux,What is UX design?,easy
+uiux,What is wireframe?,easy
+uiux,What is prototyping?,medium
+uiux,What is usability?,medium
+uiux,What is user research?,medium
+uiux,What is color theory?,easy
+uiux,What is typography?,easy
+uiux,What is design thinking?,medium
+uiux,What is Figma?,easy
+testing,What is software testing?,easy
+testing,What is manual testing?,easy
+testing,What is automation testing?,medium
+testing,What is unit testing?,medium
+testing,What is integration testing?,medium
+testing,What is regression testing?,medium
+testing,What is test case?,easy
+testing,What is bug lifecycle?,medium
+testing,What is QA?,easy
+testing,What is Selenium?,medium
+finance,What is accounting?,easy
+finance,What is balance sheet?,easy
+finance,What is profit and loss?,easy
+finance,What is taxation?,medium
+finance,What is budgeting?,medium
+finance,What is auditing?,medium
+finance,What is financial analysis?,medium
+finance,What is ROI?,easy
+finance,What is cash flow?,easy
+finance,What is financial planning?,medium

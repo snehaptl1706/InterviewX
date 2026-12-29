@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="interview-shell">
+  <div class="interview-panel">
+    <div class="interview-header">
+      <h1>Live interview practice</h1>
+      <p>Record your spoken answer, then get instant AI feedback on delivery and content.</p>
+    </div>
+
+    <div class="form-card">
+      <label for="role">Job role</label>
+      <select id="role" name="role">
+        {% for key, value in roles.items() %}
+        <option value="{{ key }}">{{ value }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="question">Pick a question</label>
+      <select id="question" name="question"></select>
+
+      <p class="status-text" id="questionInfo">Showing questions for the selected profession.</p>
+
+      <div class="recorder-controls">
+        <button id="recordBtn" class="button secondary">🎤 Start Recording</button>
+        <button id="stopBtn" class="button secondary disabled" disabled>⏹️ Stop</button>
+        <button id="clearBtn" class="button secondary" style="opacity: 0.6;">🔄 Clear</button>
+      </div>
+      <p class="status-text" id="recordStatus">Press start and allow microphone access.</p>
+      <audio id="reviewAudio" controls hidden></audio>
+
+      <div class="camera-panel">
+        <div class="recorder-controls">
+          <button id="startCameraBtn" class="button secondary">📷 Start Webcam</button>
+          <button id="captureEmotionBtn" class="button secondary disabled" disabled>🧠 Detect Emotion</button>
+        </div>
+        <p class="status-text" id="emotionStatus">Optional webcam emotion detection for expressive feedback.</p>
+        <video id="emotionVideo" autoplay muted playsinline hidden></video>
+      </div>
+
+      <label for="transcript">Transcript</label>
+      <textarea id="transcript" placeholder="Your transcript will appear here..." rows="6"></textarea>
+      <button id="analyzeBtn" class="button primary">Analyze answer</button>
+    </div>
+
+    <div class="analysis-card" id="analysisCard" hidden>
+      <h2>AI analysis</h2>
+      <div class="card-grid">
+        <div class="detail-card"><span>Score</span><strong id="scoreValue">0</strong></div>
+        <div class="detail-card"><span>Confidence</span><strong id="confidenceValue">0</strong></div>
+        <div class="detail-card"><span>Sentiment</span><strong id="sentimentValue">Neutral</strong></div>
+        <div class="detail-card"><span>Emotion</span><strong id="emotionValue">Unknown</strong></div>
+      </div>
+
+      <div class="feedback-list">
+        <div>
+          <h3>Strengths</h3>
+          <ul id="strengthsList"></ul>
+        </div>
+        <div>
+          <h3>Weaknesses</h3>
+          <ul id="weaknessesList"></ul>
+        </div>
+        <div>
+          <h3>Suggestions</h3>
+          <ul id="suggestionsList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+window.ROLE_KEYWORDS = {{ roles|tojson }};
+window.INTERVIEW_QUESTIONS = {{ questions|tojson }};
+</script>
+{% endblock %}

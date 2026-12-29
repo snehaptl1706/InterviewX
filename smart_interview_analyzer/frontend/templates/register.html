@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="form-panel">
+  <div class="form-card">
+    <h1>Create account</h1>
+    <form method="POST" action="{{ url_for('register') }}">
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Create a password" required />
+
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" placeholder="Repeat password" required />
+
+      <button type="submit" class="button primary">Register</button>
+      <p>Already have an account? <a href="{{ url_for('login') }}">Sign in</a>.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

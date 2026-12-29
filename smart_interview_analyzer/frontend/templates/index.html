@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-copy">
+    <h1>Practice smarter with AI-powered interview feedback.</h1>
+    <p>Record your answers, analyze speech and transcript, and track your growth across real interview simulations.</p>
+    <div class="hero-actions">
+      {% if user %}
+      <a class="button primary" href="{{ url_for('dashboard') }}">Go to Dashboard</a>
+      <a class="button secondary" href="{{ url_for('interview') }}">Start Interview</a>
+      {% else %}
+      <a class="button primary" href="{{ url_for('register') }}">Create an account</a>
+      <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card mini-card">
+      <span>Score</span>
+      <strong>85 / 100</strong>
+    </div>
+    <div class="card mini-card">
+      <span>Confidence</span>
+      <strong>72%</strong>
+    </div>
+    <div class="card mini-card">
+      <span>Feedback</span>
+      <strong>Strong storytelling</strong>
+    </div>
+  </div>
+</section>
+
+<section class="features-grid">
+  <a class="feature-card" href="{{ url_for('interview') }}">
+    <h2>Voice recording</h2>
+    <p>Record answers directly in your browser and convert them into transcripts automatically.</p>
+  </a>
+  <a class="feature-card" href="{{ url_for('interview') }}">
+    <h2>Smart analysis</h2>
+    <p>AI inspects grammar, sentiment, word relevance, and confidence for each response.</p>
+  </a>
+  <a class="feature-card" href="{{ url_for('dashboard') }}">
+    <h2>Progress tracking</h2>
+    <p>See your interview history, charts, and export performance reports as PDF.</p>
+  </a>
+</section>
+
+{% endblock %}
