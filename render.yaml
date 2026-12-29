@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: interviewx
+    runtime: python
+    buildCommand: pip install -r smart_interview_analyzer/backend/requirements.txt && python -m textblob.download_corpora
+    startCommand: gunicorn --chdir smart_interview_analyzer/backend app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
